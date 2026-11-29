@@ -39,14 +39,16 @@ Delegate when benefits outweigh coordination and usage costs. Specify scope, exp
 
 | Assignment | Model | Effort |
 | --- | --- | --- |
-| Conduct a review, choose between materially different approaches, judge security defenses, or reason through conflicting evidence or interacting constraints | Same model as primary driver | high |
+| Conduct a review, choose between materially different approaches, judge security defenses, or reason through conflicting evidence or interacting constraints | User’s session choice | high |
 | The primary task is interpreting visual information or navigating a graphical interface | Latest Terra | medium |
 | Entirely bounded search or fact extraction with a clear completion criterion | Latest Luna | low |
 | Other work, including behavior tracing and implementation | Latest Sol | medium |
 
+When the first assignment in the first row is about to begin, ask which model the user wants for reviews and related decisions for this session and wait for their answer. Skip the question if the user has already chosen a review model for this session. Reuse that choice until the session ends or the user changes it.
+
 For reviews, verify the reviewer meets both the model and effort requirements before relying on its judgment. If a suitable reviewer is unavailable, the primary driver may perform the review if it meets both requirements. Otherwise, report that the review is pending.
 
-For a non-review assignment that inherits the primary driver’s model through the first row, stop and report the blocker if the model or effort is unavailable.
+For other assignments in the first row, stop and report the blocker if the required model or effort is unavailable.
 
 For model families selected from the table, collect the offered IDs. If the launcher accepts explicit IDs, also include `gpt-6.1-terra` for Terra or `gpt-6-luna` for Luna. Try distinct candidate IDs newest first. Stop at the first successful launch. If only the requested effort is unavailable, retry that candidate once at its default effort. Advance to the next ID only when the launcher reports that the candidate model is unavailable. For other launch failures, including capacity limits and permission denials, stop trying models and report the blocker. If the family is unavailable, use the harness default model.
 
