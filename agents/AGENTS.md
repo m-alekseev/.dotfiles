@@ -42,15 +42,17 @@ Delegate when benefits outweigh coordination and usage costs. Specify scope, exp
 | Conduct a review, choose between materially different approaches, judge security defenses, or reason through conflicting evidence or interacting constraints | User’s session choice | high |
 | The primary task is interpreting visual information or navigating a graphical interface | Latest Terra | medium |
 | Entirely bounded search or fact extraction with a clear completion criterion | Latest Luna | low |
-| Other work, including behavior tracing and implementation | Latest Sol | medium |
+| Other work, including behavior tracing and implementation | User’s session choice for other work | medium |
 
-When the first assignment in the first row is about to begin, ask which model the user wants for reviews and related decisions for this session and wait for their answer. Skip the question if the user has already chosen a review model for this session. Reuse that choice until the session ends or the user changes it.
+Keep separate session model choices for reviews and related decisions (the first row) and for “Other work.” Apply a model or effort requested for a specific assignment to that assignment only. When the row calls for a session model and the assignment has no model override, reuse the saved choice or, on first use, ask which model to use for that row and wait for the answer. Change a saved choice only when the user requests a session-wide change.
+
+For “Other work,” if the selected model is unavailable or cannot run at the applicable effort, use the current driver at its current effort. Ask the user before proceeding if that fallback would change a model or effort explicitly requested for this assignment. Report the fallback and preserve the session choice for later assignments.
 
 For reviews, verify the reviewer meets both the model and effort requirements before relying on its judgment. If a suitable reviewer is unavailable, the primary driver may perform the review if it meets both requirements. Otherwise, report that the review is pending.
 
 For other assignments in the first row, stop and report the blocker if the required model or effort is unavailable.
 
-For model families selected from the table, collect the offered IDs. If the launcher accepts explicit IDs, also include `gpt-6.1-terra` for Terra or `gpt-6-luna` for Luna. Try distinct candidate IDs newest first. Stop at the first successful launch. If only the requested effort is unavailable, retry that candidate once at its default effort. Advance to the next ID only when the launcher reports that the candidate model is unavailable. For other launch failures, including capacity limits and permission denials, stop trying models and report the blocker. If the family is unavailable, use the harness default model.
+For model families selected from the table, collect the offered IDs. If the launcher accepts explicit IDs, also include `gpt-6.1-terra` for Terra or `gpt-6-luna` for Luna. Try distinct candidate IDs newest first. Stop at the first successful launch. If only the effort supplied by the table is unavailable, retry that candidate once at its default effort. If the launcher rejects an explicitly requested effort, report the unsupported setting and ask which effort to use. Advance to the next ID only when the launcher reports that the candidate model is unavailable. For other launch failures, including capacity limits and permission denials, stop trying models and report the blocker. If the family is unavailable, use the harness default model.
 
 Reassess model and effort when the assignment changes. If new settings are needed and delegation remains worthwhile, confirm the original agent has stopped the assignment before handoff. Share completed work and remaining scope. Follow Privacy for handoffs and fresh contexts required by overrides.
 
