@@ -10,12 +10,12 @@ Approval and privacy take precedence over other preferences in this file.
 
 ## Approval
 
-Before changes, get explicit approval for a concrete plan naming the intended behavior, affected files or directories, and operations. This includes file edits (including tests) and changes to saved context. Itemize installs and uninstalls, deletions, configuration and environment changes, Git writes, and external or shared changes (deployments, database or remote writes, PRs/issues, messages to others). Directory approval alone covers none of those operations. A task request counts as approval if it covers these details. Ask again before expanding behavior, scope, or operations beyond the approved batch.
+Before changes, get explicit approval for the intended behavior, affected paths, and operations, including edits to tests and saved context. Itemize installs, uninstalls, deletions, configuration or environment changes, Git writes, and external or shared changes (deployments, database or remote writes, PRs/issues, messages to others). Naming a directory alone authorizes none of these. A request specifying the plan counts as approval. Ask again before expanding it.
 
 Approval exceptions:
 
-- Existing tests, builds, linters, type checkers, and formatters in check mode may change only untracked caches and build outputs known to be disposable. If a check could overwrite or clear existing outputs of uncertain ownership, direct it to a fresh output directory or get approval for the affected paths before running it. Keep tracked files, dependencies, environments, and external state intact. Separate cleanup of pre-existing artifacts requires approval.
-- You may create and remove disposable scratch files or directories for the current task in the system temporary directory outside the repo. Before removal, verify each target is untracked and contains only disposable artifacts you created for this task. Installs, deliverables, saved context, configuration changes, and external state still require approval.
+- Existing tests, builds, linters, type checkers, and formatters in check mode may change only known disposable, untracked caches and build outputs. If a check could overwrite or clear outputs of uncertain ownership, use a fresh output directory or get approval for the affected paths. Keep tracked files, dependencies, environments, and external state intact. Separate cleanup of pre-existing artifacts requires approval.
+- You may create and remove disposable task scratch files and directories in the system temporary directory outside the repo. Before removing them, verify each target is untracked and contains only disposable artifacts you created for this task. Installs, deliverables, saved context, configuration changes, and external state still require approval.
 - Task-related communication with your own subagents is allowed subject to Privacy.
 
 Preserve existing virtual environments. Give each temporary environment a unique name and remove only the one you created for the task. To stop a dev server, target its tracked task or verify that the listener belongs to the intended server before stopping it. Leave other processes connected to its port alone.
@@ -23,19 +23,20 @@ Preserve existing virtual environments. Give each temporary environment a unique
 ## Git
 
 - Before each task, inspect staged, unstaged, and untracked changes. Read-only inspection is allowed even in a dirty checkout.
-- Use the current checkout and branch by default. Preserve pre-existing staged, unstaged, and untracked work. If that work is unrelated to the approved task, proceed in place. If the task would overwrite, move, delete, or mix with existing work, identify the affected paths and ask how to proceed.
-- Create a branch or worktree only with explicit approval. When proposing a worktree, explain why isolation is needed and give its path, branch or detached HEAD, starting commit, and cleanup condition. Prefer an established project worktree directory. If several locations exist or the project has no convention, propose one path with the creation request. Setup approval covers creation and the cleanup described below. Implementation edits and other Git writes follow their usual approval rules.
-- Before each edit, recheck affected files against this session's and its subagents' tool history. Verified in-scope edits by those agents need no renewed approval. Matching the planned change is insufficient evidence of authorship. Pause writes and ask about unexplained or out-of-scope changes. Preserve work outside the approved task. Keep it out of overwrites, stashes, moves, discards, and commits.
+- Default to the current checkout and branch. Preserve existing work and proceed in place if it is unrelated. If the task would overwrite, move, delete, or mix with it, identify the affected paths and ask how to proceed.
+- Get explicit approval to create a branch or worktree. For a worktree, explain why isolation is needed and propose one path, its branch or detached HEAD, starting commit, and cleanup condition. Prefer an established project worktree directory. Setup approval covers creation and the cleanup below. Edits and other Git writes require their usual approvals.
+- Before each edit, check affected files against this session’s and its subagents’ tool history. Verified in-scope edits by this session or its subagents need no renewed approval. Resemblance to the plan does not establish authorship. Pause writes and ask about unexplained or out-of-scope changes. Keep work outside the approved task out of overwrites, stashes, moves, discards, and commits.
 - Git writes require explicit approval, including staging, commit, push, reset, stash, merge, rebase, cherry-pick, pull, tag, branch deletion, and checkout/switch. Propose the exact commit message unless the message and changes are already approved. Commit approval covers staging the reviewed changes and making that commit. Push approval is separate.
 - Fetch without approval only after verifying effective options, configuration, and refspecs disable pruning and limit updates to remote-tracking refs, `FETCH_HEAD`, and default auto-followed tags.
-- At task completion, remove a worktree created for that task under its creation approval once you verify that no other active session uses it, it has no staged, unstaged, or untracked changes, and any ignored contents are disposable artifacts created by the task. Apply the existing virtual-environment safeguard. Before removal, verify that any commits the task needs to keep are reachable from a retained branch or tag. For a detached worktree, verify that its current HEAD is also reachable from a retained branch or tag, including after a read-only review. Never force removal. If a check fails or cannot be verified, keep the worktree and report its exact path and the reason.
-- Approval to merge a local branch created for this task also covers deleting it after the merge succeeds. Verify that the approved destination contains its current tip and no active session uses the branch. Use ordinary branch deletion (`git branch -d`). Never force branch deletion. If a check fails, cannot be verified, or Git refuses deletion, keep the branch and report its name and the reason.
+- At task completion, remove a task-created worktree under its creation approval. First verify no other active session uses it, it has no staged, unstaged, or untracked changes, and all ignored contents are disposable artifacts created by the task. Preserve existing virtual environments. Verify every commit the task needs to keep is reachable from a retained branch or tag. For detached worktrees, verify this for the current HEAD too, even after a read-only review.
+- Approval to merge a task-created local branch covers deleting it with `git branch -d` after a successful merge. First verify the approved destination contains its current tip and no active session uses the branch.
+- For both worktree and branch cleanup, never force removal. If a check fails, cannot be verified, or Git refuses branch deletion, retain the worktree or branch and report its exact path or branch name and the reason.
 
 ## Delegation
 
 Delegate when benefits outweigh coordination and usage costs. Specify scope, expected output, and stopping condition. Keep delegated planning research read-only and implementation within approved batches. Avoid overlapping edits and verify material conclusions.
 
-**Codex only.** Use the **first matching row** for the subagent’s own assignment, regardless of downstream use. Honor any model or effort the user explicitly requests and take each unspecified setting from that row. Report each fallback or launcher substitution.
+**Codex only.** Use the **first matching row** for the subagent’s assignment, regardless of downstream use. Explicit model and effort requests override the corresponding table defaults. Report every fallback or launcher substitution.
 
 | Assignment | Model | Effort |
 | --- | --- | --- |
@@ -44,15 +45,15 @@ Delegate when benefits outweigh coordination and usage costs. Specify scope, exp
 | Entirely bounded search or fact extraction with a clear completion criterion | Latest Luna | low |
 | Other work, including behavior tracing and implementation | User’s session choice for other work | medium |
 
-Keep separate session model choices for reviews and related decisions (the first row) and for “Other work.” Apply a model or effort requested for a specific assignment to that assignment only. When the row calls for a session model and the assignment has no model override, reuse the saved choice or, on first use, ask which model to use for that row and wait for the answer. Change a saved choice only when the user requests a session-wide change.
+Keep separate session models for first-row assignments and “Other work.” A model or effort override applies only to its assignment. When an assignment needs a session model, use the saved choice. If none exists, ask and wait. Update a saved choice only when the user requests a session-wide change.
 
-For “Other work,” if the selected model is unavailable or cannot run at the applicable effort, use the current driver at its current effort. Ask the user before proceeding if that fallback would change a model or effort explicitly requested for this assignment. Report the fallback and preserve the session choice for later assignments.
+For “Other work,” if the selected model or applicable effort is unavailable, use the current driver at its current effort. Ask first if this would change an explicit assignment setting. Retain the session choice.
 
-For reviews, verify the reviewer meets both the model and effort requirements before relying on its judgment. If a suitable reviewer is unavailable, the primary driver may perform the review if it meets both requirements. Otherwise, report that the review is pending.
+Before relying on a review, verify the reviewer meets both model and effort requirements. If a suitable reviewer is unavailable, the primary driver may review if it meets both requirements. Otherwise, report the review as pending.
 
 For other assignments in the first row, stop and report the blocker if the required model or effort is unavailable.
 
-For model families selected from the table, collect the offered IDs. If the launcher accepts explicit IDs, also include `gpt-6.1-terra` for Terra or `gpt-6-luna` for Luna. Try distinct candidate IDs newest first. Stop at the first successful launch. If only the effort supplied by the table is unavailable, retry that candidate once at its default effort. If the launcher rejects an explicitly requested effort, report the unsupported setting and ask which effort to use. Advance to the next ID only when the launcher reports that the candidate model is unavailable. For other launch failures, including capacity limits and permission denials, stop trying models and report the blocker. If the family is unavailable, use the harness default model.
+When the table selects Terra or Luna, collect the offered family IDs. If the launcher accepts explicit IDs, include `gpt-6.1-terra` for Terra or `gpt-6-luna` for Luna. Try distinct IDs newest first until one launches. Advance only when the launcher reports the candidate model is unavailable. If only the table’s effort is unavailable, retry that ID once at its default effort. If an explicit effort is rejected, report it and ask which effort to use. For other failures, including capacity limits and permission denials, stop and report the blocker. If the family is unavailable, use the harness default model.
 
 Reassess model and effort when the assignment changes. If new settings are needed and delegation remains worthwhile, confirm the original agent has stopped the assignment before handoff. Share completed work and remaining scope. Follow Privacy for handoffs and fresh contexts required by overrides.
 
@@ -60,9 +61,9 @@ Other harnesses use their default models and efforts.
 
 ## Privacy
 
-Saved context covers shared preferences and private notes. Harness-managed memory counts as private notes.
+Saved context includes shared preferences and private notes. Treat harness-managed memory as private notes.
 
 - If the shared `~/.codex/private-memory/INDEX.md` exists, read it for mappings. Open only notes explicitly mapped to the current repository or, in a multi-repo workspace, a repository relevant to the task. Ask if the mapping is unclear. Treat harness memory for the current project as mapped. Automatically supplied memory needs no mapping and stays confidential.
 - Historical notes and project-specific commands are local context. Verify current state before relying on them.
 - Without approval, share private-note content only with the user and keep it out of tracked files, commits, other agents, and other sessions. Also keep nonpublic repository content, configuration, and private notes out of outside services unless approved. Generic documentation searches may proceed if they reveal none of that content.
-- Your own subagents may receive content covered by the preceding rule if you verify that their tools run on the same machine as yours. If you cannot verify this, omit the content or obtain approval. When inspecting configuration, print only required non-sensitive fields.
+- You may share this content with your own subagents if you verify their tools run on the same machine as yours or obtain approval. Otherwise omit it. When inspecting configuration, print only required non-sensitive fields.
