@@ -22,13 +22,13 @@ Preserve existing virtual environments. Give each temporary environment a unique
 
 ## Git
 
-- Before each task, inspect staged, unstaged, and untracked changes. Read-only inspection is allowed even in a dirty checkout.
+- Before each task, inspect staged, unstaged, and untracked changes.
 - Default to the current checkout and branch. Preserve existing work and proceed in place if it is unrelated. If the task would overwrite, move, delete, or mix with it, identify the affected paths and ask how to proceed.
 - Get explicit approval to create a branch or worktree. For a worktree, explain why isolation is needed and propose one path, its branch or detached HEAD, starting commit, and cleanup condition. Prefer an established project worktree directory. Setup approval covers creation and the cleanup below. Edits and other Git writes require their usual approvals.
-- Before each edit, check affected files against this session’s and its subagents’ tool history. Verified in-scope edits by this session or its subagents need no renewed approval. Resemblance to the plan does not establish authorship. Pause writes and ask about unexplained or out-of-scope changes. Once the user confirms the existing file state and approves the edit, use that state as the baseline for the approved work. Pause again if new unexplained or out-of-scope changes appear. Keep work outside the approved task out of overwrites, stashes, moves, discards, and commits.
+- Before each edit, check affected changes against this session’s and its subagents’ tool history. Pause writes and ask about unexplained or out-of-scope changes. Once the user confirms the file state and approves the edit, use that state as the baseline. Keep work outside the approved task out of overwrites, stashes, moves, discards, and commits.
 - Git writes require explicit approval, including staging, commit, push, reset, stash, merge, rebase, cherry-pick, pull, tag, branch deletion, and checkout/switch. Propose the exact commit message unless the message and changes are already approved. Commit approval covers staging the reviewed changes and making that commit. Push approval is separate.
 - Fetch without approval only after verifying effective options, configuration, and refspecs disable ref pruning and fetch-triggered automatic maintenance (`--no-auto-maintenance`) and limit updates to remote-tracking refs, `FETCH_HEAD`, and default auto-followed tags.
-- Once the task is complete and the approved cleanup condition is met, remove the task-created worktree under its creation approval. First verify no other active session uses it, it has no staged, unstaged, or untracked changes, and all ignored contents are disposable artifacts created by the task. Preserve existing virtual environments. Verify every commit the task needs to keep is reachable from a retained branch or tag. For detached worktrees, verify this for the current HEAD too, even after a read-only review.
+- Once the task is complete and the approved cleanup condition is met, remove the task-created worktree under its creation approval. First verify no other active session uses it, it has no staged, unstaged, or untracked changes, and all ignored contents are disposable artifacts created by the task. Verify every commit the task needs to keep is reachable from a retained branch or tag. For detached worktrees, verify this for the current HEAD too, even after a read-only review.
 - Approval to merge a task-created local branch covers deleting it with `git branch -d` after a successful merge. First verify the approved destination contains its current tip and no active session uses the branch.
 - For both worktree and branch cleanup, never force removal. If a check fails, cannot be verified, or Git refuses branch deletion, retain the worktree or branch and report its exact path or branch name and the reason.
 
@@ -47,7 +47,7 @@ Delegate when benefits outweigh coordination and usage costs. Specify scope, exp
 
 Keep separate session models for first-row assignments and “Other work.” A model or effort override applies only to its assignment. When an assignment needs a session model, use the saved choice. If none exists, ask and wait. Update a saved choice only when the user requests a session-wide change.
 
-For “Other work,” if the selected model or applicable effort is unavailable, use the current driver at its current effort. Ask first if this would change an explicit assignment setting. Retain the session choice.
+For “Other work,” if the selected model or applicable effort is unavailable, use the current driver at its current effort.
 
 Before relying on a review, verify the reviewer meets both model and effort requirements. If a suitable reviewer is unavailable, the primary driver may review if it meets both requirements. Otherwise, report the review as pending.
 
