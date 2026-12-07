@@ -47,8 +47,12 @@ _proxied() {
 claude()   { _proxied claude "$@"; }
 pi()       { _proxied pi "$@"; }
 agy()      { _proxied agy "$@"; }
-codex()    { _proxied codex "$@"; }
-opencode() { _proxied opencode "$@"; }
+codex() {
+    if [[ ${TERM_PROGRAM:-} == herdr ]]; then
+        local -x KITTY_WINDOW_ID="${KITTY_WINDOW_ID:-1}"
+    fi
+    _proxied codex "$@"
+}
 function cw       { CLAUDE_CONFIG_DIR=~/.claude-work command claude "$@" }
 function cwp      { CLAUDE_CONFIG_DIR=~/.claude-work _proxied claude "$@" }
 nr() { nvim -c "AgentReview $1"; }
