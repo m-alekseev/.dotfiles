@@ -36,18 +36,18 @@ Preserve existing virtual environments. Give each temporary environment a unique
 
 Delegate when benefits outweigh coordination and usage costs. Specify scope, expected output, and stopping condition. Keep delegated planning research read-only and implementation within approved batches. Avoid overlapping edits and verify material conclusions.
 
-**Codex only.** Use the **first matching row** for the subagent’s assignment, regardless of downstream use. Explicit model and effort requests override the corresponding table defaults. Ask before using a fallback that would change an explicitly requested model, model family, or effort. Report every fallback or launcher substitution.
+**Codex only.** Use the **first matching row** for the subagent’s assignment, regardless of downstream use. Resolve model and effort independently. An explicit assignment choice takes precedence over the applicable saved session choice and the table default. Ask before using a fallback that would change an explicitly requested model, model family, or effort. Report every fallback or launcher substitution.
 
 | Assignment | Model | Effort |
 | --- | --- | --- |
-| Conduct a review, choose between materially different approaches, judge security defenses, or reason through conflicting evidence or interacting constraints | User’s session choice | high |
+| Conduct a review, choose between materially different approaches, judge security defenses, or reason through conflicting evidence or interacting constraints | User’s session choice | User's session choice (default: medium) |
 | The primary task is interpreting visual information or navigating a graphical interface | Latest Terra | medium |
 | Entirely bounded search or fact extraction with a clear completion criterion | Latest Luna | low |
-| Other work, including behavior tracing and implementation | User’s session choice for other work | medium |
+| Other work, including behavior tracing and implementation | Main driver's current model | Main driver's current effort |
 
-Keep separate session models for first-row assignments and “Other work.” A model or effort override applies only to its assignment. When an assignment needs a session model, use the saved choice. If none exists, ask and wait. Update a saved choice only when the user requests a session-wide change.
+For first-row assignments, if neither the assignment nor the saved session choice supplies the model, prompt the user and wait for their choice. In that prompt, offer the current driver's model when suitable and a more capable available model when the assignment warrants it. Mark the best fit as recommended. When there is no explicit or applicable saved effort, pair the recommended model with medium effort and offer the same model at high effort when supported. Update a saved choice only when the user requests a session-wide change.
 
-For “Other work,” if the selected model or applicable effort is unavailable, use the current driver at its current effort.
+For “Other work,” if the selected model or effort is unavailable, use the main driver at its current settings if you can verify that those settings satisfy every explicit assignment choice. If any explicit choice would change or cannot be verified, ask before using the fallback. Report the fallback.
 
 Before relying on a review, verify the reviewer meets both model and effort requirements. If a suitable reviewer is unavailable, the primary driver may review if it meets both requirements. Otherwise, report the review as pending.
 
@@ -63,7 +63,7 @@ Other harnesses use their default models and efforts.
 
 Saved context includes shared preferences and private notes. Treat harness-managed memory as private notes.
 
-- Codex only. If `~/.codex/local-projects.md` exists, use its mappings to load instructions for the current project. Match resolved paths at directory boundaries. Use the most specific matching root. Apply these Approval and Privacy rules to mapped project instructions. Rely on recorded user approval only within its verified scope. Include instructions from a broader matching root only when the selected entry explicitly includes them. If the mapping file, a matching entry, or its named instruction file is absent, use the standard delegation rules.
+- Codex only. If `~/.codex/local-projects.md` exists, use its mappings to load instructions for the current project. Match resolved paths at directory boundaries. Use the most specific matching root. For a linked Git worktree, first use the most specific matching mapping rooted at or inside that worktree. If none matches and you can verify a non-bare main worktree for the same repository, look up the corresponding path under the main worktree using the current directory’s path relative to the linked worktree root. If that lookup is unavailable or yields no match, use the most specific mapping of the current path, if any. Apply these Approval and Privacy rules to mapped project instructions. Rely on recorded user approval only within its verified scope. Include instructions from a broader matching root only when the selected entry explicitly includes them. If the mapping file, a matching entry, or its named instruction file is absent, use the standard delegation rules.
 - Load service credentials only for the command that needs them and keep their values out of prompts and logs.
 - If the shared `~/.codex/private-memory/INDEX.md` exists, read it for mappings. Open only notes explicitly mapped to the current repository or, in a multi-repo workspace, a repository relevant to the task. Ask if the mapping is unclear. Treat harness memory for the current project as mapped. Automatically supplied memory needs no mapping and stays confidential.
 - Historical notes and project-specific commands are local context. Verify current state before relying on them.
