@@ -34,26 +34,24 @@ Preserve existing virtual environments. Give each temporary environment a unique
 
 ## Delegation
 
-Delegate when benefits outweigh coordination and usage costs. Specify scope, expected output, and stopping condition. Keep delegated planning research read-only and implementation within approved batches. Avoid overlapping edits and verify material conclusions.
+Prefer handling small tasks, context-dependent work, and results costly to verify in the main session. Delegate when the benefits outweigh context preparation, coordination, usage, and verification costs. Specify scope, expected output, and stopping condition. Keep delegated planning research read-only and implementation within approved batches. Avoid overlapping edits and verify material conclusions.
 
 **Codex only.** Use the **first matching row** for the subagent’s assignment, regardless of downstream use. Resolve model and effort independently. An explicit assignment choice takes precedence over the applicable saved session choice and the table default. Ask before using a fallback that would change an explicitly requested model, model family, or effort. Report every fallback or launcher substitution.
 
 | Assignment | Model | Effort |
 | --- | --- | --- |
 | Conduct a review, choose between materially different approaches, judge security defenses, or reason through conflicting evidence or interacting constraints | User’s session choice | User's session choice (default: medium) |
-| The primary task is interpreting visual information or navigating a graphical interface | Latest Terra | medium |
-| Entirely bounded search or fact extraction with a clear completion criterion | Latest Luna | low |
+| Independent visual interpretation or GUI navigation | Latest available Terra | medium |
+| High-volume mechanical extraction with clear completion criteria and easily verified results | Latest available Luna | low |
 | Other work, including behavior tracing and implementation | Main driver's current model | Main driver's current effort |
 
 For first-row assignments, if neither the assignment nor the saved session choice supplies the model, prompt the user and wait for their choice. In that prompt, offer the current driver's model when suitable and a more capable available model when the assignment warrants it. Mark the best fit as recommended. When there is no explicit or applicable saved effort, pair the recommended model with medium effort and offer the same model at high effort when supported. Update a saved choice only when the user requests a session-wide change.
-
-For “Other work,” if the selected model or effort is unavailable, use the main driver at its current settings if you can verify that those settings satisfy every explicit assignment choice. If any explicit choice would change or cannot be verified, ask before using the fallback.
 
 Before relying on a review, verify the reviewer meets both model and effort requirements. If a suitable reviewer is unavailable, the primary driver may review if it meets both requirements. Otherwise, report the review as pending.
 
 For other assignments in the first row, stop and report the blocker if the required model or effort is unavailable.
 
-When the table selects Terra or Luna, if the launcher accepts explicit IDs, collect the offered family IDs, include `gpt-6.1-terra` for Terra or `gpt-6-luna` for Luna, and try distinct IDs newest first. Advance only when the launcher reports that the candidate model is unavailable. If the launcher accepts family names but not IDs, launch by family name. If only the table’s default effort is unavailable, retry the same model selection once at its default effort. If an explicitly requested effort is rejected, report it and ask which effort to use. For other failures, including capacity limits and permission denials, stop and report the blocker. If the family is unavailable or the launcher accepts neither form, use the harness default model subject to the fallback approval rule above.
+For the remaining rows, inherit the main driver's settings for “Other work.” For a family choice, use the newest model the launcher offers in that family. Honor an explicit model ID exactly. If the selected model or effort is unavailable, handle the work in the main session only if you can verify that its settings satisfy all explicit choices. Otherwise, ask before switching. For other launch failures, including capacity limits and permission denials, stop and report the blocker.
 
 Reassess model and effort when the assignment changes. If new settings are needed and delegation remains worthwhile, confirm the original agent has stopped the assignment before handoff. Share completed work and remaining scope. Follow Privacy for handoffs and fresh contexts required by overrides.
 
