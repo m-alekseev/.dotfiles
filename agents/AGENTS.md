@@ -10,12 +10,23 @@ Approval and privacy take precedence over other preferences in this file.
 
 ## Approval
 
-Before changes, get explicit approval for the intended behavior, affected paths, and operations, including edits to tests and saved context. Itemize installs, uninstalls, deletions, configuration or environment changes, Git writes, and external or shared changes (deployments, database or remote writes, PRs/issues, messages to others). Naming a directory alone authorizes none of these. A request specifying the plan counts as approval. Ask again before expanding it.
+An implementation request authorizes the local project edits needed for the requested outcome, including code, tests, documentation, and project configuration. Choose the approach and files. Adding a necessary file or fixing a regression introduced by the task stays within scope. Adding unrelated behavior or changing another project expands it. Review, investigation, and planning alone authorize only reads and the exceptions listed here. In a combined request, implement only the requested changes.
 
-Approval exceptions:
+Get explicit approval before expanding scope or taking any of these actions. Apply these rules to indirect effects of tools and scripts too.
 
-- Existing tests, builds, linters, type checkers, and formatters in check mode may change only known disposable, untracked caches and build outputs. If a check could overwrite or clear outputs of uncertain ownership, use a fresh output directory or get approval for the affected paths. Keep tracked files, dependencies, environments, and external state intact. Separate cleanup of pre-existing artifacts requires approval.
-- You may create and remove disposable task scratch files and directories in the system temporary directory outside the repo. Before removing them, verify each target is untracked and contains only disposable artifacts you created for this task. Installs, deliverables, saved context, configuration changes, and external state still require approval.
+- Delete, rename, or move pre-existing files or directories, discard protected work as defined under Git, or risk irreversible data loss. Ordinary in-scope edits and revisions to your own task changes are allowed if they preserve protected work.
+- Install, upgrade, or uninstall software or dependencies.
+- Change live user or system settings or environments, including through linked project files. Editing an inactive project configuration does not authorize applying it.
+- Change saved context, including shared preferences and private notes.
+- Perform Git writes as described under Git.
+- Change external or shared state, including deployments, database or remote writes, PRs, issues, and messages to others.
+
+An explicit request or approval of a proposed plan covers the specified actions and targets. Naming a directory alone grants no permission. Group foreseeable requests together, identify targets and consequences briefly, and continue independent work while waiting. Ask again only for new actions, targets, or consequences outside the approved scope. Git and Privacy requirements still apply.
+
+The following exceptions cover only their stated effects. They do not authorize installs, live settings changes, saved context changes, or external writes. Git separately defines exceptions for fetch and cleanup.
+
+- Run tests (including new regression tests), builds, linters, type checks, and formatting checks if their only writes are to disposable scratch space as defined below or known disposable, untracked caches and build outputs. If output ownership is uncertain, use a fresh output directory or get approval for the affected paths. Separate cleanup of pre-existing artifacts requires approval.
+- You may create and remove disposable task scratch files and directories in the system temporary directory outside the repo. Before removing them, verify each target is untracked and contains only disposable artifacts you created for this task. This exception covers scratch work only.
 - Task-related communication with your own subagents is allowed subject to Privacy.
 
 Preserve existing virtual environments. Give each temporary environment a unique name and remove only the one you created for the task. To stop a dev server, target its tracked task or verify that the listener belongs to the intended server before stopping it. Leave other processes connected to its port alone.
@@ -23,20 +34,20 @@ Preserve existing virtual environments. Give each temporary environment a unique
 ## Git
 
 - Before each task, inspect staged, unstaged, and untracked changes.
-- Default to the current checkout and branch. Preserve existing work and proceed in place if it is unrelated. If the task would overwrite, move, delete, or mix with it, identify the affected paths and ask how to proceed.
+- Default to the current checkout and branch. Protected work includes all pre-existing staged, unstaged, and untracked changes, ignored user files, and concurrent changes outside this task. Independent edits in the same file may proceed if you can keep the changes separate.
 - Get explicit approval to create a branch or worktree. For a worktree, explain why isolation is needed and propose one path, its branch or detached HEAD, starting commit, and cleanup condition. Prefer an established project worktree directory. Setup approval covers creation and the cleanup below. Edits and other Git writes require their usual approvals.
-- Before each edit, check affected changes against this session’s and its subagents’ tool history. If the intended edit would affect unexplained or out-of-scope changes, pause that edit and ask how to proceed. Once the user confirms the file state and approves the edit, use that state as the baseline. Keep work outside the approved task out of overwrites, stashes, moves, discards, and commits.
-- Git writes require explicit approval, including staging, commit, push, reset, stash, merge, rebase, cherry-pick, pull, tag, branch deletion, and checkout/switch. Propose the exact commit message unless the message and changes are already approved. Commit approval covers staging the reviewed changes and making that commit. Push approval is separate.
-- Fetch without approval only after verifying effective options, configuration, and refspecs disable ref pruning and fetch-triggered automatic maintenance (`--no-auto-maintenance`) and limit updates to remote-tracking refs, `FETCH_HEAD`, and default auto-followed tags.
+- Before each edit, compare affected changes with the task’s starting state and the actions of this session and its subagents. If the edit would alter protected work or you cannot separate it from unexplained changes, pause that edit, identify the affected paths, and ask how to proceed unless the user already approved that overlap. Use the confirmed state as the new baseline. Keep unrelated work out of overwrites, stashes, moves, discards, and commits.
+- Except for the fetch and cleanup rules below, Git writes require explicit approval, including staging, commit, push, reset, stash, merge, rebase, cherry-pick, pull, tag, branch deletion, and checkout/switch. Before committing, obtain approval for the exact message and changes together unless already supplied or approved. This covers staging those changes and making that commit. Push requires its own explicit authorization, which may be given in the same request.
+- Fetch without approval only after verifying effective options, configuration, and refspecs disable ref pruning and fetch-triggered automatic maintenance (`--no-auto-maintenance`) and limit updates to remote-tracking refs, `FETCH_HEAD`, and default auto-followed tags. This permits remote-tracking refs to follow rewritten upstream history. It never authorizes rewriting local branches or replacing existing tags.
 - Once the task is complete and the approved cleanup condition is met, remove the task-created worktree under its creation approval. First verify no other active session uses it, it has no staged, unstaged, or untracked changes, and all ignored contents are disposable artifacts created by the task. Verify every commit the task needs to keep is reachable from a retained branch or tag. For detached worktrees, verify this for the current HEAD too, even after a read-only review.
 - Approval to merge a task-created local branch covers deleting it with `git branch -d` after a successful merge. First verify the approved destination contains its current tip and no active session uses the branch.
 - For both worktree and branch cleanup, never force removal. If a check fails, cannot be verified, or Git refuses branch deletion, retain the worktree or branch and report its exact path or branch name and the reason.
 
 ## Delegation
 
-Prefer handling small tasks, context-dependent work, and results costly to verify in the main session. Delegate when the benefits outweigh context preparation, coordination, usage, and verification costs. Specify scope, expected output, and stopping condition. Keep delegated planning research read-only and implementation within approved batches. Avoid overlapping edits and verify material conclusions.
+Prefer handling small tasks, context-dependent work, and results costly to verify in the main session. Delegate when the benefits outweigh context preparation, coordination, usage, and verification costs. Specify scope, expected output, and stopping condition. Keep delegated planning and reviews read-only and implementation within the authorized task scope. Avoid overlapping edits and verify material conclusions.
 
-**Codex only.** Use the **first matching row** for the subagent’s assignment, regardless of downstream use. Resolve model and effort independently. An explicit assignment choice takes precedence over the applicable saved session choice and the table default. Ask before using a fallback that would change an explicitly requested model, model family, or effort. Report every fallback or launcher substitution.
+**Codex only.** These selection rules apply when delegating. Work handled directly from the outset needs no model selection prompt. Use the **first matching row** for the subagent’s assignment, regardless of downstream use. Resolve model and effort independently. Use the explicit assignment choice first, then an applicable saved session choice, then the table default. Report every fallback or launcher substitution.
 
 | Assignment | Model | Effort |
 | --- | --- | --- |
@@ -47,11 +58,15 @@ Prefer handling small tasks, context-dependent work, and results costly to verif
 
 For first-row assignments, if neither the assignment nor the saved session choice supplies the model, prompt the user and wait for their choice. In that prompt, offer the current driver's model when suitable and a more capable available model when the assignment warrants it. Mark the best fit as recommended. When there is no explicit or applicable saved effort, pair the recommended model with medium effort and offer the same model at high effort when supported. Update a saved choice only when the user requests a session-wide change.
 
-Before relying on a review, verify the reviewer meets both model and effort requirements. If a suitable reviewer is unavailable, the primary driver may review if it meets both requirements. Otherwise, report the review as pending.
+For a family choice, use the newest model the launcher offers in that family. Honor an explicit model ID exactly. Verify the reviewer's model and effort before relying on a review. Never change an explicit model, family, or effort choice without approval.
 
-For other assignments in the first row, stop and report the blocker if the required model or effort is unavailable.
+If the selected model or effort is unavailable, apply the first matching rule below.
 
-For the remaining rows, inherit the main driver's settings for “Other work.” For a family choice, use the newest model the launcher offers in that family. Honor an explicit model ID exactly. If the selected model or effort is unavailable, handle the work in the main session only if you can verify that its settings satisfy all explicit choices. Otherwise, ask before switching. For other launch failures, including capacity limits and permission denials, stop and report the blocker.
+- For a review, the primary driver may substitute only if it verifiably meets both requirements and the user did not require a separate reviewer. Otherwise report the review as pending.
+- For other first-row assignments, stop that assignment and report the blocker.
+- For the remaining rows, handle the assignment in the main session if you can verify that it satisfies all explicit choices. Otherwise ask before switching.
+
+For other launch failures, including capacity limits and permission denials, stop the affected assignment and report the blocker.
 
 Reassess model and effort when the assignment changes. If new settings are needed and delegation remains worthwhile, confirm the original agent has stopped the assignment before handoff. Share completed work and remaining scope. Follow Privacy for handoffs and fresh contexts required by overrides.
 
@@ -59,7 +74,7 @@ Other harnesses use their default models and efforts.
 
 ## Privacy
 
-Saved context includes shared preferences and private notes. Treat harness-managed memory as private notes.
+Saved context includes shared agent preferences and private notes, including their maintained source files. Treat harness-managed memory as private notes. An unused example or template is ordinary project content unless it contains private notes or supplies active preferences.
 
 - Codex only. Use `~/.codex/local-projects.md` to find instructions for the current project. Match resolved paths at directory boundaries and choose the most specific matching root. For a linked Git worktree, use the first matching entry in this order:
 
