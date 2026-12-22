@@ -1,6 +1,13 @@
 return {
 	"m-alekseev/agentreview.nvim",
-	opts = { transport = "herdr" },
+	opts = {
+		transport = "herdr",
+		show_untracked = false,
+		untracked_excludes = {
+			".venv/", "venv/", "node_modules/", "dist/", "build/", "target/",
+			".cache/", ".env", ".env.*", "*.key", "*.pem",
+		},
+	},
 	cmd = { "AgentReview", "AgentReviewCommit", "AgentReviewComment", "AgentReviewSend", "AgentReviewTarget" },
 	keys = {
 		{ "<leader>rr", "<cmd>AgentReview<cr>", desc = "Agent review" },
